@@ -1,0 +1,10 @@
+ОСНОВНОЕ ПРИЛОЖЕНИЕ:
+- URL: http://localhost:8080
+1. ГЛАВНАЯ СТРАНИЦА ОТЧЕТА:
+   - URL: http://localhost:8080/coverage/index.html
+
+2. ДАШБОРД С МЕТРИКАМИ:
+   - URL: http://localhost:8080/coverage/dashboard.html
+
+3. ДЕТАЛЬНЫЙ ОТЧЕТ ПО КЛАССУ:
+   - URL: http://localhost:8080/coverage/HttpRequest.php.html

@@ -1,0 +1,45 @@
+services:
+  app:
+    build: .
+    container_name: phpunit-lab-app
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    environment:
+      - PHP_ENV=development
+    networks:
+      - lab-network
+
+  test:
+    build: .
+    container_name: phpunit-lab-test
+    working_dir: /var/www/html
+    command: >
+      sh -c "
+        composer install &&
+        ./vendor/bin/phpunit --version &&
+        ./vendor/bin/phpunit --testdox
+      "
+    volumes:
+      - .:/var/www/html
+    networks:
+      - lab-network
+
+  coverage:
+    build: .
+    container_name: phpunit-lab-coverage
+    working_dir: /var/www/html
+    command: >
+      sh -c "
+        composer install &&
+        ./vendor/bin/phpunit --coverage-html coverage --coverage-text
+      "
+    volumes:
+      - .:/var/www/html
+    networks:
+      - lab-network
+
+networks:
+  lab-network:
+    driver: bridge
